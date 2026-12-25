@@ -928,9 +928,9 @@ img {
 /* photo break (full-bleed editorial section divider) */
 
 .photo-break {
-  max-width: var(--max-width);
+  width: calc(100% - 3rem);
+  max-width: calc(var(--max-width) - 3rem);
   margin: 0 auto;
-  padding: 0 1.5rem;
   height: 45vh;
   overflow: hidden;
 }
@@ -950,6 +950,7 @@ img {
   top: -2.5%;
   left: -2.5%;
   width: 105%;
+  max-width: none;
   height: 105%;
   object-fit: cover;
   transition: transform 120ms ease-out;

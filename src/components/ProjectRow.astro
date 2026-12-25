@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { withBase } from '../lib/url';
-import { splitOnMetric } from '../lib/metric';
 
 interface Props {
 	project: CollectionEntry<'work'>;
@@ -10,8 +9,9 @@ interface Props {
 }
 
 const { project, priority = false } = Astro.props;
-const { name, company, snapshot, headline, title, subtitle, metric, cover, coverAlt } = project.data;
-const sentence = splitOnMetric(subtitle, metric);
+const { name, company, snapshot, headline, title, subtitle, summary, cover, coverAlt } = project.data;
+// Odd parts sit between ** markers, so they are the bold ones.
+const sentence = (summary ?? subtitle).split('**');
 const isRecreation = coverAlt?.includes('representative recreation');
 ---
 
@@ -23,7 +23,7 @@ const isRecreation = coverAlt?.includes('representative recreation');
 		</p>
 		<h2><a href={withBase(`work/${project.id}`)}>{headline ?? title}</a></h2>
 		<p class="project-row-sentence">
-			{sentence.map((part) => (part.bold ? <strong>{part.text}</strong> : part.text))}
+			{sentence.map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}
 		</p>
 		<span class="project-row-link" aria-hidden="true">{name} case study &rarr;</span>
 	</div>
@@ -33,7 +33,7 @@ const isRecreation = coverAlt?.includes('representative recreation');
 				src={withBase(cover)}
 				alt={coverAlt ?? ''}
 				width="1280"
-				height="720"
+				height="745"
 				loading={priority ? 'eager' : 'lazy'}
 				fetchpriority={priority ? 'high' : 'auto'}
 			/>
@@ -123,7 +123,7 @@ const isRecreation = coverAlt?.includes('representative recreation');
 		display: block;
 		width: 100%;
 		height: auto;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: 1280 / 745;
 		object-fit: cover;
 		object-position: top left;
 		border: 1px solid var(--border);

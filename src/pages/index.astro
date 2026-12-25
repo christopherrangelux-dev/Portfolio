@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import ProjectRow from '../components/ProjectRow.astro';
 import { withBase } from '../lib/url';
-import { parseMetric } from '../lib/metric';
 
 const allWork = await getCollection('work');
-const featured = allWork.filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order);
-const selfService = allWork.find((p) => p.id === 'self-service-workflow')!;
+// The four lead projects, in the order set by each case study's frontmatter.
+const lead = allWork
+	.filter((p) => p.data.group === 'work')
+	.sort((a, b) => a.data.order - b.data.order)
+	.slice(0, 4);
 ---
 
 <Base title="Christopher Rangel — Senior Product Designer">
@@ -21,8 +23,11 @@ const selfService = allWork.find((p) => p.id === 'self-service-workflow')!;
 			</p>
 		</section>
 
-		<ProjectRow project={selfService} priority />
+		{lead.map((project, i) => <ProjectRow project={project} priority={i === 0} />)}
 
+		<p><a href={withBase('work')} style="border-bottom: 1px solid var(--ink);">See all work &rarr;</a></p>
+
+		<h2 class="section-title">How I work</h2>
 		<section class="principles">
 			<div class="principle-card">
 				<h3>Systems Thinking, Human Outcomes</h3>
@@ -54,29 +59,6 @@ const selfService = allWork.find((p) => p.id === 'self-service-workflow')!;
 	</div>
 
 	<div class="container">
-		<h2 class="section-title">Featured Work</h2>
-		<div class="work-grid-mini">
-			{featured.map((project) => {
-				const m = parseMetric(project.data.metric);
-				return (
-					<a class="work-card work-card-mini" href={withBase(`work/${project.id}`)} style={`--card-color: ${project.data.color}`}>
-						<h3>{project.data.name}</h3>
-						<div class="metric-callout metric-callout-small">
-							{m.staticPrefix && <span class="metric-static">{m.staticPrefix}</span>}
-							<span class="metric-value">{m.animPrefix}{m.comma ? m.end.toLocaleString() : m.end}{m.animSuffix}</span>
-							<span class="metric-label">{project.data.metricLabel}</span>
-						</div>
-						{project.data.tags && (
-							<div class="tag-list">
-								{project.data.tags.map((tag) => <span class="tag-pill">{tag}</span>)}
-							</div>
-						)}
-					</a>
-				);
-			})}
-		</div>
-		<p><a href={withBase('work')} style="border-bottom: 1px solid var(--ink);">See all work &rarr;</a></p>
-
 		<p class="human-thread">
 			Outside of work I bake and chase patterns: in the kitchen, the night sky, and the
 			systems I design. More on <a href="https://www.youtube.com/@chrisrangelUX" target="_blank" rel="noopener" style="border-bottom: 1px solid var(--ink);">YouTube</a>.

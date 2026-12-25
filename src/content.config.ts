@@ -11,6 +11,8 @@ const work = defineCollection({
     group: z.enum(['work', 'play']),
     company: z.string().optional(),
     headline: z.string().optional(),
+    // Row sentence. Wrap the key number in **double asterisks** to bold it.
+    summary: z.string().optional(),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
     order: z.number(),
