@@ -536,12 +536,17 @@ img {
 
 .hero h1 {
   font-size: 2rem;
+  text-wrap: balance;
   margin: 0 0 1.25rem;
 }
 
 .hero p {
   max-width: 640px;
   color: var(--muted);
+}
+
+.hero p strong {
+  color: var(--ink);
 }
 
 /* principle cards */
