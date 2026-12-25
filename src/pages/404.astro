@@ -4,6 +4,11 @@ import { withBase } from '../lib/url';
 ---
 
 <Base title="404 — Christopher Rangel" description="You've wandered off the map.">
+	<!-- Old Squarespace links: send them somewhere useful before the 404 page is counted as a view. -->
+	<script is:inline define:vars={{ workUrl: withBase('work/'), resumeUrl: withBase('resume.pdf') }}>
+		if (window.location.pathname.startsWith('/home/')) window.location.replace(workUrl);
+		else if (window.location.pathname === '/s/UX-Resume.pdf') window.location.replace(resumeUrl);
+	</script>
 	<div class="not-found">
 		<div class="not-found-stars" aria-hidden="true"></div>
 		<div class="not-found-satellite" aria-hidden="true"></div>

@@ -37,6 +37,14 @@ function externalLinksInNewTab() {
 export default defineConfig({
   site: 'https://chrisrangelux.com',
   base,
+  // Old Squarespace URLs that still get visits. Any other /home/... path is caught in 404.astro.
+  redirects: {
+    '/home': '/',
+    '/about-dsaefa': '/about/',
+    '/home/olaiyas-cradle-capital-one-design-pro-bono': '/work/olaiyas-cradle/',
+    '/home/coding-journey-pathway': '/work/',
+    '/home/service-design-in-the-classroom-98': '/work/',
+  },
   integrations: [mdx(), sitemap()],
   // Astro 7 defaults to 'jsx', which drops the spaces between inline elements on separate lines.
   compressHTML: true,
