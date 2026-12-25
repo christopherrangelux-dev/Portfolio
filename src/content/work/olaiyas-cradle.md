@@ -3,6 +3,12 @@ name: "Olaiya's Cradle"
 title: "Olaiya's Cradle: Stepping Into a Lead Role to Secure $50K in Funding"
 subtitle: "A pro bono service design audit that secured $50K in funding and became a reusable toolkit for future engagements."
 group: work
+company: "Capital One Pro Bono"
+headline: "Showing a maternal health program where its service was breaking down"
+summary: "I stepped up to lead a pro bono team that mapped how the program really worked. Our findings helped secure **$50K** in funding."
+cover: "images/figma-mock-blueprint-oc.jpg"
+coverAlt: "Service blueprint mapping the program from discovery to graduation, with the $50K aid pool highlighted"
+coverNote: "Representative recreation, not the original blueprint"
 order: 5
 tags: ["Service Design", "Nonprofit", "Pro Bono"]
 snapshot:

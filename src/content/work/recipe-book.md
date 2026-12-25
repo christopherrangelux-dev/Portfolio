@@ -3,8 +3,10 @@ name: "Recipe Book"
 title: "Recipe Book: Rebuilding an Early Project With Everything I Know Now"
 subtitle: "Rebuilding an early coding project with everything I know now: same recipes, same voice, entirely different architecture."
 group: play
-order: 6
-featured: false
+summary: "One of my first coding projects, rebuilt: 12 recipes my partner and I cook, with the stories behind them."
+cover: "images/play-recipe-book.png"
+coverAlt: "Recipe index with category filters and recipe cards"
+order: 11
 tags: ["Personal Project", "Content Architecture", "Astro", "Design Systems"]
 snapshot:
   role: "Designer & Developer"

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import PlayCard from '../components/PlayCard.astro';
+
+const projects = (await getCollection('work', (p) => p.data.group === 'play')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Play — Christopher Rangel" description="Side projects designed and built by Christopher Rangel">
+	<div class="container">
+		<section class="hero">
+			<h1>Play</h1>
+			<p>Side projects I design and build myself: games, small tools and a recipe book.</p>
+		</section>
+
+		<div class="play-grid">
+			{projects.map((project, i) => <PlayCard project={project} priority={i < 2} />)}
+		</div>
+	</div>
+</Base>
+
+<style>
+	.play-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 2rem;
+		margin: 1rem 0 4rem;
+	}
+
+	@media (max-width: 700px) {
+		.play-grid {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+	}
+</style>

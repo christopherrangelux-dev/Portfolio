@@ -21,11 +21,13 @@ const {
   image = 'og/home.png',
   hideScrollProgress = false,
 } = Astro.props;
-const path = Astro.url.pathname;
+// Built pages end in a slash (/work/) but nav links don't, so compare without it.
+const trimSlash = (p: string) => p.replace(/\/+$/, '');
+const path = trimSlash(Astro.url.pathname);
 const ogImageUrl = new URL(withBase(image), Astro.site).toString();
 
 const navLink = (href: string) => withBase(href);
-const isActive = (href: string) => path === navLink(href) || (href === '' && path === withBase('/'));
+const isActive = (href: string) => path === trimSlash(navLink(href));
 
 const GA_MEASUREMENT_ID = 'G-NWPBLHXZBS';
 
@@ -149,8 +151,9 @@ const season = getSeason();
 					<nav class="site-nav" id="site-nav">
 						<a href={navLink('')} class={isActive('') ? 'active' : ''}>Home</a>
 						<a href={navLink('work')} class={isActive('work') ? 'active' : ''}>Work</a>
+						<a href={navLink('play')} class={isActive('play') ? 'active' : ''}>Play</a>
 						<a href={navLink('about')} class={isActive('about') ? 'active' : ''}>About</a>
-<a href={navLink('contact')} class={isActive('contact') ? 'active' : ''}>Contact</a>
+						<a href={navLink('contact')} class={isActive('contact') ? 'active' : ''}>Contact</a>
 						<a href={withBase('resume.pdf')} target="_blank" rel="noopener">Resume</a>
 					</nav>
 				</div>

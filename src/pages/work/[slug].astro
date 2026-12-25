@@ -16,7 +16,9 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 
-const allWork = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+// Previous/next stay within the same group, so work case studies lead to more work.
+const { group } = project.data;
+const allWork = (await getCollection('work', (p) => p.data.group === group)).sort((a, b) => a.data.order - b.data.order);
 const currentIndex = allWork.findIndex((p) => p.id === project.id);
 const prevProject = allWork[(currentIndex - 1 + allWork.length) % allWork.length];
 const nextProject = allWork[(currentIndex + 1) % allWork.length];
@@ -36,7 +38,7 @@ const m = parseMetric(project.data.metric);
 		}
 	</style>
 	<ReadingProgressRing accentColor={project.data.color} />
-	<a class="back-link" href={withBase('work')}>&larr; Back to all work</a>
+	<a class="back-link" href={withBase(group)}>&larr; {group === 'play' ? 'Back to Play' : 'Back to all work'}</a>
 	<div class="case-study-header container">
 		<h1 transition:name={`work-title-${project.id}`}>{project.data.title}</h1>
 		<p class="subtitle">{project.data.subtitle}</p>

@@ -1,0 +1,78 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../lib/url';
+
+interface Props {
+	project: CollectionEntry<'work'>;
+	/** Set on cards in the first row so their covers load right away. */
+	priority?: boolean;
+}
+
+const { project, priority = false } = Astro.props;
+const { name, subtitle, summary, cover, coverAlt, color } = project.data;
+---
+
+<article class="play-card" style={`--card-color: ${color}`}>
+	{cover && (
+		<img src={withBase(cover)} alt={coverAlt ?? ''} width="1280" height="745" loading={priority ? 'eager' : 'lazy'} />
+	)}
+	<div class="play-card-text">
+		<h2><a href={withBase(`work/${project.id}`)}>{name}</a></h2>
+		<p>{summary ?? subtitle}</p>
+	</div>
+</article>
+
+<style>
+	.play-card {
+		position: relative;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-top: 4px solid var(--card-color);
+		border-radius: 8px;
+		transition: border-color 150ms ease;
+	}
+
+	.play-card:hover {
+		border-color: var(--card-color);
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1280 / 745;
+		object-fit: cover;
+		object-position: top left;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.play-card-text {
+		padding: 1.25rem 1.5rem 1.5rem;
+	}
+
+	h2 {
+		margin: 0 0 0.4rem;
+		font-size: 1.3rem;
+	}
+
+	/* Makes the whole card clickable while the link text stays just the name. */
+	h2 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	h2 a:focus-visible {
+		outline: none;
+	}
+
+	.play-card:has(a:focus-visible) {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+
+	p {
+		margin: 0;
+		color: var(--muted);
+	}
+</style>

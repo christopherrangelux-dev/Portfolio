@@ -5,6 +5,7 @@ import { withBase } from '../lib/url';
 const navItems = [
 	{ title: 'Home', href: withBase('') },
 	{ title: 'Work', href: withBase('work') },
+	{ title: 'Play', href: withBase('play') },
 	{ title: 'About', href: withBase('about') },
 	{ title: 'Contact', href: withBase('contact') },
 ];
@@ -15,13 +16,15 @@ const personalItems = [
 ];
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
-const workItems = work.map((project) => ({
+const toItem = (project: (typeof work)[number]) => ({
 	title: project.data.name,
 	href: withBase(`work/${project.id}`),
 	search: [project.data.name, project.data.title, project.data.subtitle, (project.data.tags ?? []).join(' '), project.data.metric, project.data.metricLabel]
 		.join(' ')
 		.toLowerCase(),
-}));
+});
+const workItems = work.filter((p) => p.data.group === 'work').map(toItem);
+const playItems = work.filter((p) => p.data.group === 'play').map(toItem);
 
 const actionItems = [
 	{ title: 'Toggle theme', action: 'toggle-theme' },
@@ -31,6 +34,7 @@ const actionItems = [
 const groups = [
 	{ label: 'Navigation', items: navItems },
 	{ label: 'Case Studies', items: workItems },
+	{ label: 'Side Projects', items: playItems },
 	{ label: 'Personal', items: personalItems },
 	{ label: 'Actions', items: actionItems },
 ];

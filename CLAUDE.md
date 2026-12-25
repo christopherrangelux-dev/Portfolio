@@ -46,6 +46,8 @@ Two collections defined in `src/content.config.ts`:
 - **`work`** — MDX files in `src/content/work/`. Rendered by `src/pages/work/[slug].astro`. The `order` field controls prev/next navigation order. The `pattern` field is a closed enum (`node-graph`, `path-motif`, `dot-matrix`, `stacked-bars`, `branch`, `lattice`, `merge`) used by `PatternSVG.astro` for card visuals.
 - **`recipes`** — MD/MDX files in `src/content/recipes/`.
 
+Each project has a `group`: `work` projects show as `ProjectRow`s on `/work` (the first four by `order` also on the homepage), `play` projects as `PlayCard`s on `/play`. Previous/next links stay within a group. Those lists use `cover`, `coverAlt` and `summary` (wrap the key number in `**` to bold it in a row); rows also use `company`, `headline` and `coverNote`, the visible "representative recreation" label. Covers are 1280×745.
+
 Adding a new case study: create an MDX file in `src/content/work/` with all required frontmatter fields, then add a matching OG image at `public/og/<slug>.png`.
 
 ### Key utilities

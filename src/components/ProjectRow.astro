@@ -9,10 +9,9 @@ interface Props {
 }
 
 const { project, priority = false } = Astro.props;
-const { name, company, snapshot, headline, title, subtitle, summary, cover, coverAlt } = project.data;
+const { name, company, snapshot, headline, title, subtitle, summary, cover, coverAlt, coverNote } = project.data;
 // Odd parts sit between ** markers, so they are the bold ones.
 const sentence = (summary ?? subtitle).split('**');
-const isRecreation = coverAlt?.includes('representative recreation');
 ---
 
 <article class="project-row">
@@ -37,7 +36,7 @@ const isRecreation = coverAlt?.includes('representative recreation');
 				loading={priority ? 'eager' : 'lazy'}
 				fetchpriority={priority ? 'high' : 'auto'}
 			/>
-			{isRecreation && <figcaption>Representative recreation, not the internal tool</figcaption>}
+			{coverNote && <figcaption>{coverNote}</figcaption>}
 		</figure>
 	)}
 </article>
