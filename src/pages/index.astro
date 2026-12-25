@@ -1,24 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import ProjectRow from '../components/ProjectRow.astro';
 import { withBase } from '../lib/url';
 import { parseMetric } from '../lib/metric';
 
 const allWork = await getCollection('work');
 const featured = allWork.filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order);
+const selfService = allWork.find((p) => p.id === 'self-service-workflow')!;
 ---
 
 <Base title="Christopher Rangel — Senior Product Designer">
 	<div class="container">
 		<section class="hero">
-			<h1>I turn complex enterprise platforms into tools people can use on their own.</h1>
+			<h1>Senior Product Designer making complex developer platforms simple enough to self-serve.</h1>
 			<p>
-				I'm a Senior Product Designer working on developer tools, API governance and AI-agent
-				infrastructure. My redesign of a self-service access workflow took completion from
-				<strong>53% to 96%</strong>, and my work on API governance cut dormant endpoints by
-				about <strong>25%</strong>.
+				I work on developer tools, API governance and AI-agent infrastructure. My redesign of
+				a self-service access workflow took completion from <strong>53% to 96%</strong>, and
+				my work on API governance cut dormant endpoints by about <strong>25%</strong>.
 			</p>
 		</section>
+
+		<ProjectRow project={selfService} priority />
 
 		<section class="principles">
 			<div class="principle-card">

@@ -2,6 +2,7 @@
 name: "Olaiya's Cradle"
 title: "Olaiya's Cradle: Stepping Into a Lead Role to Secure $50K in Funding"
 subtitle: "A pro bono service design audit that secured $50K in funding and became a reusable toolkit for future engagements."
+group: work
 order: 5
 tags: ["Service Design", "Nonprofit", "Pro Bono"]
 snapshot:

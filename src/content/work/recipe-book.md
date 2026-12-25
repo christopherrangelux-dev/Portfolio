@@ -2,6 +2,7 @@
 name: "Recipe Book"
 title: "Recipe Book: Rebuilding an Early Project With Everything I Know Now"
 subtitle: "Rebuilding an early coding project with everything I know now: same recipes, same voice, entirely different architecture."
+group: play
 order: 6
 featured: false
 tags: ["Personal Project", "Content Architecture", "Astro", "Design Systems"]

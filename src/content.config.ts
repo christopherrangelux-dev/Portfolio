@@ -7,6 +7,12 @@ const work = defineCollection({
     name: z.string(),
     title: z.string(),
     subtitle: z.string(),
+    // `work` rows appear on the homepage and /work; `play` is for side projects.
+    group: z.enum(['work', 'play']),
+    company: z.string().optional(),
+    headline: z.string().optional(),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     order: z.number(),
     featured: z.boolean().optional(),
     tags: z.array(z.string()).optional(),

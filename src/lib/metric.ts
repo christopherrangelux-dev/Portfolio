@@ -28,3 +28,18 @@ export function parseMetric(metric: string): ParsedMetric {
 		comma: digits.includes(','),
 	};
 }
+
+/**
+ * Splits a sentence so the project's metric can be bolded where it appears.
+ * "53% → 96%" matches "53% to 96%" in prose. No match returns one plain part.
+ */
+export function splitOnMetric(sentence: string, metric: string): { text: string; bold: boolean }[] {
+	const phrase = metric.replace(/\s*→\s*/, ' to ');
+	const start = sentence.indexOf(phrase);
+	if (start === -1) return [{ text: sentence, bold: false }];
+	return [
+		{ text: sentence.slice(0, start), bold: false },
+		{ text: phrase, bold: true },
+		{ text: sentence.slice(start + phrase.length), bold: false },
+	];
+}
