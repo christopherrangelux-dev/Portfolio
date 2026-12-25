@@ -46,7 +46,7 @@ const extraCards = [
 		slug: 'home',
 		eyebrow: 'Portfolio',
 		title: 'Christopher Rangel',
-		subtitle: 'Product designer working across systems, design engineering, and interactive tools.',
+		subtitle: 'Senior Product Designer making complex developer platforms simple enough to self-serve.',
 		color: '#4f4f97',
 	},
 	{
