@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
 
 const base = '/';
 
@@ -37,8 +38,20 @@ export default defineConfig({
   site: 'https://chrisrangelux.com',
   base,
   integrations: [mdx(), sitemap()],
+  // Astro 7 defaults to 'jsx', which drops the spaces between inline elements on separate lines.
+  compressHTML: true,
+  vite: {
+    build: {
+      // Vite 8's default target rewrites media queries to range syntax and drops -webkit-backdrop-filter,
+      // which breaks mobile layouts on Safari before 16.4. This is Vite 7's default target.
+      cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16.0'],
+    },
+  },
   markdown: {
-    remarkPlugins: [rewriteInternalPaths],
-    rehypePlugins: [externalLinksInNewTab],
+    // Astro 7's default processor doesn't run remark/rehype plugins; unified() does.
+    processor: unified({
+      remarkPlugins: [rewriteInternalPaths],
+      rehypePlugins: [externalLinksInNewTab],
+    }),
   },
 });

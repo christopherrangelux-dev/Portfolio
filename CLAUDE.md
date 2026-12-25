@@ -16,7 +16,7 @@ No test suite exists. `npm run build` is the correctness gate.
 
 ## Architecture
 
-Astro v6 static site deployed to GitHub Pages via `.github/workflows/deploy.yml`. Pushes to `main` trigger a build and deploy. A daily cron at 6am UTC also redeploys to keep seasonal accent colors current without a code change.
+Astro v7 static site deployed to GitHub Pages via `.github/workflows/deploy.yml`. Pushes to `main` trigger a build and deploy. A daily cron at 6am UTC also redeploys to keep seasonal accent colors current without a code change.
 
 ### Interactivity — no React, no Tailwind
 

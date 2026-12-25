@@ -3,7 +3,7 @@ name: run-portfolio
 description: Build, run, and drive the Portfolio Astro site (chrisrangelux.com / christopherrangelux-dev.github.io/Portfolio). Use when asked to start the dev server, build the site, take a screenshot, or interact with its UI (nav, theme toggle, command palette, recipes, case studies).
 ---
 
-Portfolio is a static Astro v6 site (GitHub Pages, project base path `/Portfolio/`). `chromium-cli` is not available in this environment, so a custom Playwright driver at `.claude/skills/run-portfolio/driver.mjs` is the agent-facing way to drive it — it starts the dev server itself and exposes a small REPL of commands over stdin.
+Portfolio is a static Astro v7 site (GitHub Pages, project base path `/Portfolio/`). `chromium-cli` is not available in this environment, so a custom Playwright driver at `.claude/skills/run-portfolio/driver.mjs` is the agent-facing way to drive it — it starts the dev server itself and exposes a small REPL of commands over stdin.
 
 All paths below are relative to the repo root (`Portfolio/`).
 
