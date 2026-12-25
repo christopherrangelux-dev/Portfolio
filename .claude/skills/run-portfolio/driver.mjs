@@ -33,14 +33,15 @@ async function startDevServer() {
 	await new Promise((r) => setTimeout(r, 500));
 
 	return new Promise((resolve, reject) => {
-		devProc = spawn(path.join(ROOT, 'node_modules/.bin/astro'), ['dev'], {
+		// Astro 7 backgrounds `astro dev` when an AI agent runs it; --ignore-lock keeps it in the foreground.
+		devProc = spawn(path.join(ROOT, 'node_modules/.bin/astro'), ['dev', '--ignore-lock'], {
 			cwd: ROOT,
 			stdio: ['ignore', 'pipe', 'pipe'],
 		});
 		let buf = '';
 		const onData = (chunk) => {
 			buf += chunk.toString();
-			const match = buf.match(/Local\s+(http:\/\/localhost:\d+\/[^\s]*)/);
+			const match = buf.match(/(http:\/\/localhost:\d+(?:\/[^\s\"\\]*)?)/);
 			if (match) {
 				devProc.stdout.off('data', onData);
 				resolve(match[1].replace(/\/$/, ''));
