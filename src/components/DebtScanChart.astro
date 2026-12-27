@@ -42,7 +42,7 @@ const formattedTimestamp = new Date(timestamp).toLocaleString('en-US', {
 				<tbody>
 					{colorFindings.map((finding) => (
 						<tr>
-							<td><code>{finding.file}</code></td>
+							<td><code>{finding.file.split('/').map((part, i) => (i === 0 ? part : <>/<wbr />{part}</>))}</code></td>
 							<td>
 								<span class="debt-scan-swatch" style={`background:${finding.literal}`}></span>
 								<code>{finding.literal}</code>
@@ -159,6 +159,10 @@ const formattedTimestamp = new Date(timestamp).toLocaleString('en-US', {
 		border-bottom: 1px solid var(--border);
 	}
 
+	.debt-scan-table wbr {
+		display: none;
+	}
+
 	.debt-scan-table th {
 		font-size: 0.7rem;
 		text-transform: uppercase;
@@ -245,6 +249,22 @@ const formattedTimestamp = new Date(timestamp).toLocaleString('en-US', {
 
 		.debt-scan-table {
 			font-size: 0.78rem;
+		}
+
+		/* Long file paths wrap, at a slash where possible, so the table never
+		   outgrows the screen. */
+		.debt-scan-table td:first-child,
+		.debt-scan-file-list li {
+			overflow-wrap: anywhere;
+		}
+
+		.debt-scan-table wbr {
+			display: inline;
+		}
+
+		.debt-scan-table th,
+		.debt-scan-table td {
+			padding-inline: 0 0.5rem;
 		}
 	}
 </style>
