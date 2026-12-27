@@ -1,0 +1,132 @@
+---
+// Two-column before/after flow, shared by the case studies. `friction` lists the
+// step indexes to draw dashed.
+interface Flow {
+	id: 'before' | 'after';
+	label: string;
+	steps: string[];
+	friction: number[];
+	result: string;
+	resultLabel: string;
+}
+
+interface Props {
+	flows: Flow[];
+	caption: string;
+}
+
+const { flows, caption } = Astro.props;
+---
+
+<figure class="flow-compare">
+	<div class="flows">
+		{flows.map((flow) => (
+			<section class:list={['flow', flow.id]} aria-label={`${flow.label} the redesign`}>
+				<p class="flow-label">{flow.label}</p>
+				<ol>
+					{flow.steps.map((step, i) => (
+						<li class:list={{ friction: flow.friction.includes(i) }}>{step}</li>
+					))}
+				</ol>
+				<p class="flow-result"><strong>{flow.result}</strong> {flow.resultLabel}</p>
+			</section>
+		))}
+	</div>
+	<figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+	.flow-compare {
+		margin: 1.75rem 0;
+	}
+
+	.flows {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.25rem;
+	}
+
+	.flow {
+		display: flex;
+		flex-direction: column;
+		padding: 1.25rem;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+	}
+
+	.after {
+		border-color: var(--accent-amber);
+	}
+
+	.flow-label {
+		margin: 0 0 0.9rem;
+		font-weight: 600;
+	}
+
+	ol {
+		flex: 1;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		position: relative;
+		margin: 0 0 1.4rem;
+		padding: 0.6rem 0.8rem;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		font-size: 0.92rem;
+		line-height: 1.4;
+	}
+
+	/* Connector down to the next step. */
+	li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		top: 100%;
+		left: 1.4rem;
+		height: 1.4rem;
+		border-left: 2px solid var(--border);
+	}
+
+	.after li {
+		border-color: var(--accent-amber);
+	}
+
+	.after li:not(:last-child)::after {
+		border-color: var(--accent-amber);
+	}
+
+	.friction {
+		border-style: dashed;
+		border-color: var(--muted);
+	}
+
+	.flow-result {
+		margin: 0;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--border);
+		font-size: 0.88rem;
+		color: var(--muted);
+	}
+
+	.flow-result strong {
+		display: block;
+		font-size: 1.75rem;
+		line-height: 1.2;
+		color: var(--ink);
+	}
+
+	figcaption {
+		margin-top: 0.6rem;
+		font-size: 0.82rem;
+		color: var(--muted);
+	}
+
+	@media (max-width: 600px) {
+		.flows {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,29 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BeforeAfter from './BeforeAfter.astro';
+
+// MCP Registry: approving each call vs. checking existing access. Conceptual on purpose.
+const flows: ComponentProps<typeof BeforeAfter>['flows'] = [
+	{
+		id: 'before',
+		label: 'Before',
+		steps: ['An agent makes a tool call', 'The server owner has to approve', 'The agent waits for an answer', 'The next call starts over'],
+		friction: [1, 2, 3],
+		result: 'Every call',
+		resultLabel: 'needs an owner to review it',
+	},
+	{
+		id: 'after',
+		label: 'After',
+		steps: ['An agent makes a tool call', 'The call is checked against what the person can already access', 'If their access covers it, the call goes ahead'],
+		friction: [],
+		result: 'No owner review',
+		resultLabel: 'for each call',
+	},
+];
+---
+
+<BeforeAfter
+	flows={flows}
+	caption="How a tool call gets approved, before and after. Dashed steps are the trouble spots. A conceptual example, not the internal rules."
+/>

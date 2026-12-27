@@ -1,7 +1,7 @@
 ---
 name: "MCP Registry"
-title: "MCP Registry: One Shared Backend Instead of a Dozen Siloed Ones"
-subtitle: "A shared-backend architecture for MCP server registration and discovery, adopted by 80%+ of developers across 5 enterprise-approved servers."
+title: "MCP Registry: Making Agent Access Work at Enterprise Scale"
+subtitle: "I designed how teams register MCP servers, how developers find them, and how access gets approved when AI agents are the ones making the calls."
 group: work
 company: "Capital One"
 headline: "One place for developers to find and request tools for their AI agents"
@@ -12,67 +12,63 @@ coverNote: "Representative recreation, not the internal tool"
 order: 2
 tags: ["AI Infrastructure", "Developer Tooling", "Systems Architecture"]
 snapshot:
-  role: "Product Designer"
+  role: "Product Designer, sole designer"
+  company: "Capital One"
   timeline: "2024–Present"
-  tools: "Figma, FigJam, React (recreation)"
-  team: "Solo design, cross-functional engineering partners"
+  team: "Engineering partners"
 metric: "80%+"
-metricLabel: "developer adoption"
+metricLabel: "of developers using enterprise MCP servers within two weeks"
 color: "#382b5f"
 pattern: node-graph
 ---
 
-import PermissionGraph from '../../components/PermissionGraph.astro';
+import ApprovalCompare from '../../components/ApprovalCompare.astro';
 import DemoPreviewCard from '../../components/DemoPreviewCard.astro';
 
-## The Problem
+## Everyone was building their own
 
-There was no standardized way to register a new MCP (Model Context Protocol) server, so every
-team solved discovery differently, or didn't solve it at all. AI agents and the developers
-building them had no reliable way to find out what servers existed or how to access them safely.
+MCP servers are the connections AI agents use to reach tools and data. Many people were building them locally, for themselves. Plenty of those servers could have been shared across the company, with better standards and lower costs, but there was no common way to register one or find what already existed.
 
-## The Process
+## Agents broke the approval process
+
+MCP server owners had to approve tool calls. That's manageable when people make the requests. When agents make them, the number of approvals grows far faster than any owner can keep up with. We heard it in the feedback we were getting from users.
+
+## A suggestion that changed the question
+
+Another team suggested a shared backend: register a server once, in one place, instead of team by team. They made a strong case for it and for how it would enable tool calls.
+
+It made me go back and rethink the approval process entirely. The question was no longer "how do we make this form better?" It was "how should approval work when agents share the same infrastructure?"
+
+## Approving based on what people can already access
+
+My answer was to base approval on user entitlements, the access a person already has, instead of asking an owner to review every call.
+
+<ApprovalCompare />
+
+There was some pushback. I did more research on how the approach could be applied and how we could safely move assets over, and that earned enough trust to move forward.
+
+## A simpler form and a clearer view of what exists
+
+With a shared backend, the registration form could be simpler. I designed the information each server needs so that both people and agents could understand it.
+
+I also gave developers a more direct way to see which tools were available internally: a directory where they can find a server, see what it does and request access.
 
 <DemoPreviewCard
 	href="https://christopherrangelux-dev.github.io/nexus-ops-mcp/"
-	image="/images/mcp-registry-hero.png"
-	alt="MCP Server Registry admin view: approved, pending, and rejected servers (representative recreation)"
+	image="/images/mcp-server-directory.png"
+	alt="MCP Server Directory with a search bar and four servers, each showing what it does, how many tools it has and a link to request access"
 />
-*A representative recreation, genericized and rebuilt in React, not the real internal tool.*
+*The MCP Server Directory. A representative recreation, not the internal tool.*
 
-The work started as an information architecture problem: design a registration form and a
-metadata schema clear enough for both humans and AI agents to use. Partway through, it became
-clear the registration form wasn't the real problem.
+![A server's access section showing one permission awaiting approval, one granted and one ready to request](/images/mcp-request-access.png)
+*Requesting access from a server's page. A representative recreation, not the internal tool.*
 
-## The Decision
+## Results
 
-There were two options: keep refining the registration form so each data product could register
-its own MCP server in isolation, or consolidate registration into one shared backend that every
-team plugged into. We chose the shared backend: a server registered once became automatically
-discoverable everywhere, instead of requiring manual registration team by team. That shift turned
-the original design problem (a form) into a systems problem (where capability lives), and solving
-the systems problem made the form mostly unnecessary.
+- **80%+** of all developers used MCP servers set up by the enterprise within two weeks of them being enabled
+- **8** enterprise-approved servers on the shared backend
+- Live internally today
 
-<PermissionGraph />
+## What I took from it
 
-From there, the work extended beyond registration into the human side: a search-and-directory
-experience so developers could find a server, see what it does, and request access directly,
-instead of hunting through docs or asking around. Each server's detail view also surfaces who's
-actually connected to it — the adoption number below isn't asserted, it's the same data a reader
-can click into.
-
-![MCP Server Directory: the human-facing discovery layer (representative recreation)](/images/mcp-discovery-directory.png)
-
-![Agent Connections: who's actually using an approved server, with last-active dates and scopes in use (representative recreation)](/images/mcp-agent-connections.png)
-
-## The Outcome
-
-- 5 enterprise-approved MCP servers running on the shared backend
-- 80%+ developer adoption
-- One discovery path that works for both AI agents and human developers
-
-## Reflection
-
-The lesson here was about scope: "make the form better" would have produced a marginally nicer
-form and the same underlying fragmentation. Stepping back to ask where capability *should* live is
-what actually fixed the problem.
+I started with a form and ended up redesigning how approval works. Agents don't just add more users to a process. They expose every step that depends on a person keeping up.
