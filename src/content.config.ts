@@ -21,8 +21,9 @@ const work = defineCollection({
     snapshot: z
       .object({
         role: z.string(),
+        company: z.string().optional(),
         timeline: z.string(),
-        tools: z.string(),
+        tools: z.string().optional(),
         team: z.string(),
       })
       .optional(),

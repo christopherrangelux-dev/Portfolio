@@ -1,0 +1,149 @@
+---
+// Self-Service Workflow: how the target gateway asset decides who is asked to approve.
+const routes = ['A', 'B', 'C'];
+const active = 'B';
+---
+
+<figure class="approval-routing">
+	<div
+		class="routing"
+		role="img"
+		aria-label="A registration request is checked for its target gateway asset. Here the target is gateway asset B, so only the approvers for B are asked to approve or reject it. The approvers for A and C are not asked."
+	>
+		<div class="start">
+			<div class="box"><strong>Asset registered</strong><span>Target: gateway asset {active}</span></div>
+		</div>
+		<div class="routes">
+			{routes.map((route) => (
+				<div class:list={['route', { active: route === active }]}>
+					<div class="box"><span class="full">Gateway asset</span> {route}</div>
+					<span class="arrow"></span>
+					<div class="box">
+						Approvers for {route}
+						<span>{route === active ? 'Approve or reject' : 'Not asked'}</span>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+	<figcaption>The target gateway asset decides who gets the request. A conceptual example, not the internal routing rules.</figcaption>
+</figure>
+
+<style>
+	.approval-routing {
+		margin: 1.75rem 0;
+	}
+
+	.routing {
+		display: grid;
+		grid-template-columns: 1fr 2.3fr;
+		gap: 2.5rem;
+		align-items: center;
+		padding: 1.25rem;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+	}
+
+	.box {
+		padding: 0.6rem 0.8rem;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		font-size: 0.92rem;
+		line-height: 1.4;
+	}
+
+	.box strong,
+	.box span {
+		display: block;
+	}
+
+	.box span {
+		font-size: 0.82rem;
+		color: var(--muted);
+	}
+
+	.box .full {
+		display: inline;
+		font-size: inherit;
+		color: inherit;
+	}
+
+	.start .box,
+	.active .box {
+		border-color: var(--accent-amber);
+	}
+
+	.start {
+		position: relative;
+	}
+
+	/* Joins the request to the route it takes. */
+	.start::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 100%;
+		width: 2.5rem;
+		border-top: 2px solid var(--accent-amber);
+	}
+
+	.routes {
+		display: grid;
+		gap: 0.9rem;
+	}
+
+	.route {
+		display: grid;
+		grid-template-columns: 1fr 1.75rem 1fr;
+		align-items: center;
+	}
+
+	.route:not(.active) .box {
+		border-style: dashed;
+		color: var(--muted);
+	}
+
+	.arrow {
+		border-top: 2px dashed var(--border);
+	}
+
+	.active .arrow {
+		border-top: 2px solid var(--accent-amber);
+	}
+
+	figcaption {
+		margin-top: 0.6rem;
+		font-size: 0.82rem;
+		color: var(--muted);
+	}
+
+	@media (max-width: 600px) {
+		.routing {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+
+		.start::after {
+			top: 100%;
+			left: 1.4rem;
+			width: 0;
+			height: 1.5rem;
+			border-top: 0;
+			border-left: 2px solid var(--accent-amber);
+		}
+
+		.route {
+			grid-template-columns: 1fr 1rem 1fr;
+		}
+
+		.box .full {
+			display: block;
+			font-size: 0.82rem;
+		}
+
+		/* The request drops straight down, so its route comes first. */
+		.active {
+			order: -1;
+		}
+	}
+</style>

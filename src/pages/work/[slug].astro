@@ -60,8 +60,9 @@ const m = parseMetric(project.data.metric);
 		{project.data.snapshot && (
 			<dl class="case-study-snapshot">
 				<div><dt>Role</dt><dd>{project.data.snapshot.role}</dd></div>
+				{project.data.snapshot.company && <div><dt>Company</dt><dd>{project.data.snapshot.company}</dd></div>}
 				<div><dt>Timeline</dt><dd>{project.data.snapshot.timeline}</dd></div>
-				<div><dt>Tools</dt><dd>{project.data.snapshot.tools}</dd></div>
+				{project.data.snapshot.tools && <div><dt>Tools</dt><dd>{project.data.snapshot.tools}</dd></div>}
 				<div><dt>Team</dt><dd>{project.data.snapshot.team}</dd></div>
 			</dl>
 		)}

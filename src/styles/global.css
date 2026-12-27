@@ -848,8 +848,10 @@ img {
 
 /* case study page */
 
+/* Same column as .case-study-body, so the title, facts and text line up. */
 .case-study-header {
-  padding: 3rem 0 1rem;
+  max-width: 720px;
+  padding: 3rem 1.5rem 1rem;
 }
 
 .case-study-header h1 {
@@ -869,8 +871,7 @@ img {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1.25rem 1.5rem;
-  margin: 1.5rem auto 0;
-  max-width: 720px;
+  margin: 1.5rem 0 0;
 }
 
 @media (max-width: 700px) {
@@ -934,10 +935,6 @@ img {
 }
 
 .demo-preview-cta {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -945,8 +942,8 @@ img {
   padding: 0.7rem 1rem;
   font-weight: 600;
   font-size: 0.92rem;
-  color: #fbf7f1;
-  background: linear-gradient(to top, rgba(20, 17, 12, 0.72), rgba(20, 17, 12, 0));
+  color: var(--ink);
+  border-top: 1px solid var(--border);
 }
 
 .demo-preview-arrow {

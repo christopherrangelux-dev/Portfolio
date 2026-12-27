@@ -1,7 +1,7 @@
 ---
 name: "Self-Service Workflow"
 title: "Self-Service Workflow: From 53% to 96% Completion"
-subtitle: "Rebuilding a confusing multi-touch credential request process into one guided change-order flow that scaled completion from 53% to 96%."
+subtitle: "I redesigned how developers request changes to their APIs, apps and entitlements, so they could finish without filing a support ticket."
 group: work
 company: "Capital One"
 headline: "Access requests developers can finish without a support ticket"
@@ -12,60 +12,75 @@ coverNote: "Representative recreation, not the internal tool"
 order: 1
 tags: ["Workflow Design", "Developer Tooling", "Self-Service UX"]
 snapshot:
-  role: "Product Designer"
+  role: "Product Designer, sole designer"
+  company: "Capital One"
   timeline: "Aug 2024–Present"
-  tools: "Figma, FigJam, React (recreation)"
-  team: "Solo design, cross-functional engineering partners"
+  team: "Product partner and engineering"
 metric: "53% → 96%"
-metricLabel: "completion rate"
+metricLabel: "of requests submitted without a support ticket"
 color: "#c2752e"
 pattern: path-motif
 ---
 
 import DemoPreviewCard from '../../components/DemoPreviewCard.astro';
+import FlowCompare from '../../components/FlowCompare.astro';
+import ApprovalRouting from '../../components/ApprovalRouting.astro';
 
-## The Problem
+## Nearly half of requests needed a support ticket
 
-Self-service completion for API, app, and entitlement access requests was stuck at 53%. It wasn't
-one clean failure point: manual back-and-forth with asset owners, unclear ownership on requests,
-and a slow, confusing flow were all compounding on each other. Developers who needed access
-couldn't reliably get through the process on their own.
+Developers could request access and changes themselves, in theory. In practice, only 53% of
+requests were submitted without a support ticket. The rest turned into manual back-and-forth with
+asset owners.
 
-## The Process
+A new product partner joined the team, and we started looking at where people were dropping off.
+The metrics we tracked that program increment gave us the 53% baseline and a clear target: more
+requests finished without help.
+
+## The form wasn't the only problem
+
+I audited the existing flow screen by screen and talked with developers regularly. The screens
+were reasonable on their own. The trouble was how many you had to cross, and how unclear it was
+who owned what.
+
+What surprised me most was the number of approvals. We could automate individual steps, but
+requests still slowed down when they reached a person who had to say yes.
+
+## One pattern for every change
+
+I rebuilt requests around a single change order. Pick the asset, choose what you want to change,
+fill in only the fields that change needs, then submit.
+
+<FlowCompare />
 
 <DemoPreviewCard
 	href="https://christopherrangelux-dev.github.io/nexus-ops/"
-	image="/images/self-service-workflow-hero.png"
-	alt="Applications list with Change Order actions for each registered app (representative recreation)"
+	image="/images/self-service-change-order.png"
+	alt="Change order side panel: choose a change type, fill in only the fields it needs, then submit (representative recreation)"
 />
-*A representative recreation, genericized and rebuilt in React, not the real internal tool.*
+*The change order side panel. A representative recreation, not the internal tool.*
 
-The work started with a full content and component inventory audit, going through the existing
-flow screen by screen to identify what could be cut and what needed to be made clearer before
-redesigning anything.
+## Sending approvals to the right people
 
-## The Decision
+Approvals had to stay, so I focused on where they went. Registering an asset now sends an approve
+or reject request to the right individuals, with routing based on the target gateway asset.
 
-Of all the tangled problems, the flow itself was the one piece fully within design's control,
-and the lever most likely to unblock everything else. So that's where the redesign focused:
-rebuilding the request process around a single change-order pattern. Select the asset, a side
-panel opens with a dropdown of the available metadata changes, add any additional fields the
-change needs, then submit and get confirmation. What had been a confusing, multi-touch process
-became one guided path.
+<ApprovalRouting />
 
-![The change-order side panel: select a change type, fill in just the fields it needs, submit (representative recreation)](/images/self-service-change-order.png)
+## The idea that didn't make it in
 
-## The Outcome
+I proposed going further. With "declare and automate", the code would declare what it depends on,
+including which agents or tools it calls, and approval could be automated from those dependencies.
 
-- Self-service completion scaled from 53% to 96%
-- 100% owner attribution on requests
-- Manual support tickets cut 25% via self-service UI configuration
+It wasn't approved at the time. The same thinking is now resurfacing in work on API spec drift, as
+part of a broader conversation about data governance.
 
-![An app owner's own Pending Requests view: every outstanding request tied to their application, with nothing left to chase down manually (representative recreation)](/images/self-service-pending-requests.png)
+## Results
 
-## Reflection
+- **53% to 96%** of requests submitted without a support ticket, using a change order, measured in
+  a follow-up program increment
+- **100%** owner attribution on requests
 
-This case study is a good example of why "redesign the screen" and "redesign the flow" are
-different jobs. The original screens were reasonable individually; the problem was how many of
-them you had to cross, in what order, with how much ambiguity about who owned what. Fixing that
-meant collapsing steps, not polishing them.
+## What I took from it
+
+Making a form easier gets people to the approval faster. It doesn't make the approval faster. Next
+time I'd map who has to say yes before I redesign any screens.

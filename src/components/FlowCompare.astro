@@ -1,0 +1,138 @@
+---
+// Self-Service Workflow: the request flow before and after the redesign, in generic steps.
+const flows = [
+	{
+		id: 'before',
+		label: 'Before',
+		steps: [
+			'Start a request',
+			'Cross several screens',
+			'Work out who owns the asset',
+			'Nearly half: file a support ticket',
+			'Go back and forth with the asset owner',
+		],
+		friction: [2, 3, 4],
+		result: '53%',
+	},
+	{
+		id: 'after',
+		label: 'After',
+		steps: ['Pick the asset', 'Choose what to change', 'Fill in only the fields it needs', 'Submit the change order'],
+		friction: [],
+		result: '96%',
+	},
+];
+---
+
+<figure class="flow-compare">
+	<div class="flows">
+		{flows.map((flow) => (
+			<section class:list={['flow', flow.id]} aria-label={`${flow.label} the redesign`}>
+				<p class="flow-label">{flow.label}</p>
+				<ol>
+					{flow.steps.map((step, i) => (
+						<li class:list={{ friction: flow.friction.includes(i) }}>{step}</li>
+					))}
+				</ol>
+				<p class="flow-result"><strong>{flow.result}</strong> submitted without a support ticket</p>
+			</section>
+		))}
+	</div>
+	<figcaption>The request flow before and after. Dashed steps are the trouble spots. Simplified and recreated, not the internal flow.</figcaption>
+</figure>
+
+<style>
+	.flow-compare {
+		margin: 1.75rem 0;
+	}
+
+	.flows {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.25rem;
+	}
+
+	.flow {
+		display: flex;
+		flex-direction: column;
+		padding: 1.25rem;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+	}
+
+	.after {
+		border-color: var(--accent-amber);
+	}
+
+	.flow-label {
+		margin: 0 0 0.9rem;
+		font-weight: 600;
+	}
+
+	ol {
+		flex: 1;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		position: relative;
+		margin: 0 0 1.4rem;
+		padding: 0.6rem 0.8rem;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		font-size: 0.92rem;
+		line-height: 1.4;
+	}
+
+	/* Connector down to the next step. */
+	li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		top: 100%;
+		left: 1.4rem;
+		height: 1.4rem;
+		border-left: 2px solid var(--border);
+	}
+
+	.after li {
+		border-color: var(--accent-amber);
+	}
+
+	.after li:not(:last-child)::after {
+		border-color: var(--accent-amber);
+	}
+
+	.friction {
+		border-style: dashed;
+		border-color: var(--muted);
+	}
+
+	.flow-result {
+		margin: 0;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--border);
+		font-size: 0.88rem;
+		color: var(--muted);
+	}
+
+	.flow-result strong {
+		display: block;
+		font-size: 1.75rem;
+		line-height: 1.2;
+		color: var(--ink);
+	}
+
+	figcaption {
+		margin-top: 0.6rem;
+		font-size: 0.82rem;
+		color: var(--muted);
+	}
+
+	@media (max-width: 600px) {
+		.flows {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
